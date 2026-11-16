@@ -1,0 +1,696 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 66,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1794799253161,
+      "stop": 1794799263970
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestDiffLines_BothEmpty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestDiffLines_Identical",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestDiffLines_AllNew",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestDiffLines_AllDeleted",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestDiffLines_Mixed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestDiffLines_InsertInMiddle",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestDiffLines_DeleteInMiddle",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestChangeType_String",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSequenceMatcher_Ratio",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSequenceMatcher_GetOpCodes",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestGetUnifiedDiffString",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestWriteUnifiedDiff_ReportsFlushError",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestWriteContextDiff_ReportsFlushError",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/added_block_reads_NewLines_with_context_on_both_sides",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/deleted_block_reads_OldLines_with_context_on_both_sides",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/5-line_block_is_shown_in_full",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/6-line_block_shows_its_first_3_lines_and_is_truncated",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/block_at_the_first_line_has_no_context_before",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/block_at_the_second_line_has_one_context_line_before",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/block_at_the_last_lines_has_no_context_after",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/range_running_past_the_end_stops_at_the_last_line",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/range_starting_past_the_end_yields_no_lines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/zero-count_block_keeps_context_around_its_position",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/nil_args_takes_every_default",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/empty_args_takes_every_default",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/ContextBefore_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/ContextAfter_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/MaxFullLines_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/TruncatedLines_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/context_set_to_0_means_no_context",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/MaxFullLines_set_to_0_truncates_a_4-line_block",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/TruncatedLines_set_to_0_shows_no_lines_of_a_long_block",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_NilContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_UnknownTypeKeepsAlignment",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_FromDiffLines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_CopiesLines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated/zero_value",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated/all_lines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated/fewer_lines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "root test/ module: ChangeBlockSummary, DiffLines and difflib tests"
+        }
+      },
+      {
+        "name": "TestHighlighter_HighlightInline_Basic",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/dmp/test"
+        ],
+        "labels": {
+          "check": "dmp/test module"
+        }
+      },
+      {
+        "name": "TestHighlighter_HighlightInline_Identical",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/dmp/test"
+        ],
+        "labels": {
+          "check": "dmp/test module"
+        }
+      },
+      {
+        "name": "TestHighlighter_HighlightInline_Empty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/dmp/test"
+        ],
+        "labels": {
+          "check": "dmp/test module"
+        }
+      },
+      {
+        "name": "TestHighlighter_CustomColors",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/dmp/test"
+        ],
+        "labels": {
+          "check": "dmp/test module"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_Simple",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test module"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_MultiFile",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test module"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_Empty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test module"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiffWithContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test module"
+        }
+      },
+      {
+        "name": "no *_test.go sits beside library code",
+        "status": "passed",
+        "duration": 7,
+        "labels": {
+          "check": "no *_test.go sits beside library code"
+        }
+      },
+      {
+        "name": "every module builds, vets and passes go test -race with GOWORK=off",
+        "status": "passed",
+        "duration": 1238,
+        "labels": {
+          "check": "every module builds, vets and passes go test -race with GOWORK=off"
+        }
+      },
+      {
+        "name": "the justfile pins golangci-lint v2.15.0",
+        "status": "passed",
+        "duration": 6,
+        "labels": {
+          "check": "the justfile pins golangci-lint v2.15.0"
+        }
+      },
+      {
+        "name": "golangci-lint v2.15.0 reports no issues in any module",
+        "status": "passed",
+        "duration": 8412,
+        "labels": {
+          "check": "golangci-lint v2.15.0 reports no issues in any module"
+        }
+      },
+      {
+        "name": "every go.mod says go 1.27.0",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "every go.mod says go 1.27.0"
+        }
+      },
+      {
+        "name": "both workflows carry gomion's generated header and set up Go 1.27",
+        "status": "passed",
+        "duration": 7,
+        "labels": {
+          "check": "both workflows carry gomion's generated header and set up Go 1.27"
+        }
+      },
+      {
+        "name": "test.yml runs every module, test modules included",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "test.yml runs every module, test modules included"
+        }
+      },
+      {
+        "name": "release.yml runs each module's own test module",
+        "status": "passed",
+        "duration": 12,
+        "labels": {
+          "check": "release.yml runs each module's own test module"
+        }
+      },
+      {
+        "name": "sgdiff and dmp each have a README naming the library they wrap",
+        "status": "passed",
+        "duration": 6,
+        "labels": {
+          "check": "sgdiff and dmp each have a README naming the library they wrap"
+        }
+      },
+      {
+        "name": "the root README explains the adapters, links their READMEs and documents the summary",
+        "status": "passed",
+        "duration": 11,
+        "labels": {
+          "check": "the root README explains the adapters, links their READMEs and documents the summary"
+        }
+      },
+      {
+        "name": "no tag points at HEAD",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "no tag points at HEAD"
+        }
+      }
+    ]
+  }
+}
