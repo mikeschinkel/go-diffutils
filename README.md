@@ -9,8 +9,8 @@ The root package compares string slices (`DiffLines`) and produces the canonical
 | Module | Import path | What it is |
 |--------|-------------|------------|
 | root   | `github.com/mikeschinkel/go-diffutils` | Canonical diff types, `DiffLines`, and the difflib engine (`SequenceMatcher`, unified and context diffs) |
-| dmp    | `github.com/mikeschinkel/go-diffutils/dmp` | An `InlineHighlighter` using diff-match-patch (via [sergi/go-diff](https://github.com/sergi/go-diff)) for character-level highlighting |
-| sgdiff | `github.com/mikeschinkel/go-diffutils/sgdiff` | Parses unified diff text into `DiffContent` (via [sourcegraph/go-diff](https://github.com/sourcegraph/go-diff)) |
+| dmp    | `github.com/mikeschinkel/go-diffutils/dmp` | An `InlineHighlighter` using diff-match-patch (via [sergi/go-diff](https://github.com/sergi/go-diff)) for character-level highlighting; see [dmp/README.md](dmp/README.md) |
+| sgdiff | `github.com/mikeschinkel/go-diffutils/sgdiff` | Parses unified diff text into `DiffContent` (via [sourcegraph/go-diff](https://github.com/sourcegraph/go-diff)); see [sgdiff/README.md](sgdiff/README.md) |
 
 Each is a separate Go module with its own version. Install the ones you use:
 
@@ -21,6 +21,57 @@ go get github.com/mikeschinkel/go-diffutils/sgdiff
 ```
 
 Root is tagged `vX.Y.Z`; dmp and sgdiff are tagged `dmp/vX.Y.Z` and `sgdiff/vX.Y.Z`. All three are provisional as of v0.1.0: the API may change in minor releases.
+
+## Why the adapters exist
+
+`DiffContent` is the one type that code consuming diffs reads, such as a diff viewer or a summary. The adapters let a `DiffContent` come from any source rather than from one tool: `DiffLines` compares two texts you already hold, [sgdiff](sgdiff/README.md) parses diff text such as a `.patch` file or `git diff` output, and a git library can convert its own changes (go-gitutil's `FileChanges.ToDiffContent` does). [dmp](dmp/README.md) works in the other direction, adding character-level highlighting within changed lines for whatever displays them.
+
+Each adapter is its own module, so a program that needs only the canonical types does not pull in sourcegraph/go-diff or sergi/go-diff.
+
+## Summarizing change blocks
+
+`SummarizeChangeBlocks` returns a `ChangeBlockSummary` for each entry of a `DiffContent`'s `Changes`, in the same order: a shortened view of the block for a compact display.
+
+```go
+content, err := diffutils.DiffLines(oldLines, newLines, "main.go")
+if err != nil {
+	return err
+}
+for _, s := range diffutils.SummarizeChangeBlocks(content, nil) {
+	fmt.Printf("%s, %d lines\n", s.Type, s.LineCount)
+	for _, line := range s.ChangedLines {
+		fmt.Println("  " + line)
+	}
+	if s.Truncated() {
+		fmt.Println("  ...")
+	}
+}
+```
+
+Each summary holds:
+
+- `Type`: the block's `ChangeType`.
+- `LineCount`: how many lines the block changes.
+- `ContextBefore` and `ContextAfter`: the unchanged lines just before and after the block.
+- `ChangedLines`: the block's lines, all of them for a short block and only the first few for a long one. `Truncated()` reports when it holds fewer than `LineCount`.
+
+An added block reads `NewLines` and a deleted block reads `OldLines`. A range that runs past the end of its lines stops at the last line, with no error. A change of any other type yields a summary with that `Type` and no lines, so the result always lines up with `Changes`. A nil `DiffContent` returns nil.
+
+`ChangeBlockSummaryArgs` sets the limits. Each field is an `*int`: nil takes the default, and any other value is used as given, so 0 means 0.
+
+| Field            | Default | Meaning |
+|------------------|---------|---------|
+| `ContextBefore`  | 2       | Context lines before a block |
+| `ContextAfter`   | 2       | Context lines after a block |
+| `MaxFullLines`   | 5       | Longest block shown in full |
+| `TruncatedLines` | 3       | Lines shown of a longer block |
+
+```go
+before := 0
+summaries := diffutils.SummarizeChangeBlocks(content, &diffutils.ChangeBlockSummaryArgs{
+	ContextBefore: &before, // no context before; the other fields keep their defaults
+})
+```
 
 ## Local Development
 

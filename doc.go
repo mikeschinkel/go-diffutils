@@ -7,6 +7,8 @@
 //
 //   - Canonical interchange types ([DiffContent], [DiffChange], [LineRange])
 //   - A high-level [DiffLines] function for comparing string slices
+//   - [SummarizeChangeBlocks], a shortened view of each change block
+//     ([ChangeBlockSummary]) for compact display
 //   - Interfaces ([DiffSource], [InlineHighlighter]) for extensibility
 //
 // Adapter sub-packages bridge major Go diff libraries:

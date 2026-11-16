@@ -1,11 +1,13 @@
-package diffutils
+package test
 
 import (
 	"testing"
+
+	"github.com/mikeschinkel/go-diffutils"
 )
 
 func TestDiffLines_BothEmpty(t *testing.T) {
-	content, err := DiffLines(nil, nil, "empty")
+	content, err := diffutils.DiffLines(nil, nil, "empty")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -22,7 +24,7 @@ func TestDiffLines_BothEmpty(t *testing.T) {
 
 func TestDiffLines_Identical(t *testing.T) {
 	lines := []string{"line 1", "line 2", "line 3"}
-	content, err := DiffLines(lines, lines, "identical")
+	content, err := diffutils.DiffLines(lines, lines, "identical")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -34,7 +36,7 @@ func TestDiffLines_Identical(t *testing.T) {
 func TestDiffLines_AllNew(t *testing.T) {
 	old := []string{}
 	new := []string{"line 1", "line 2", "line 3"}
-	content, err := DiffLines(old, new, "all-new")
+	content, err := diffutils.DiffLines(old, new, "all-new")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -42,7 +44,7 @@ func TestDiffLines_AllNew(t *testing.T) {
 		t.Fatalf("expected 1 change, got %d", len(content.Changes))
 	}
 	c := content.Changes[0]
-	if c.Type != LinesAdded {
+	if c.Type != diffutils.LinesAdded {
 		t.Errorf("expected LinesAdded, got %v", c.Type)
 	}
 	if c.NewRange.Count != 3 {
@@ -53,7 +55,7 @@ func TestDiffLines_AllNew(t *testing.T) {
 func TestDiffLines_AllDeleted(t *testing.T) {
 	old := []string{"line 1", "line 2"}
 	new := []string{}
-	content, err := DiffLines(old, new, "all-deleted")
+	content, err := diffutils.DiffLines(old, new, "all-deleted")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -61,7 +63,7 @@ func TestDiffLines_AllDeleted(t *testing.T) {
 		t.Fatalf("expected 1 change, got %d", len(content.Changes))
 	}
 	c := content.Changes[0]
-	if c.Type != LinesDeleted {
+	if c.Type != diffutils.LinesDeleted {
 		t.Errorf("expected LinesDeleted, got %v", c.Type)
 	}
 	if c.OldRange.Count != 2 {
@@ -73,7 +75,7 @@ func TestDiffLines_Mixed(t *testing.T) {
 	old := []string{"alpha", "beta", "gamma", "delta"}
 	new := []string{"alpha", "BETA", "gamma", "delta", "epsilon"}
 
-	content, err := DiffLines(old, new, "mixed")
+	content, err := diffutils.DiffLines(old, new, "mixed")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -93,9 +95,9 @@ func TestDiffLines_Mixed(t *testing.T) {
 	hasDeleted := false
 	for _, c := range content.Changes {
 		switch c.Type {
-		case LinesAdded:
+		case diffutils.LinesAdded:
 			hasAdded = true
-		case LinesDeleted:
+		case diffutils.LinesDeleted:
 			hasDeleted = true
 		}
 	}
@@ -111,7 +113,7 @@ func TestDiffLines_InsertInMiddle(t *testing.T) {
 	old := []string{"line 1", "line 3"}
 	new := []string{"line 1", "line 2", "line 3"}
 
-	content, err := DiffLines(old, new, "insert-middle")
+	content, err := diffutils.DiffLines(old, new, "insert-middle")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -120,7 +122,7 @@ func TestDiffLines_InsertInMiddle(t *testing.T) {
 		t.Fatalf("expected 1 change, got %d", len(content.Changes))
 	}
 	c := content.Changes[0]
-	if c.Type != LinesAdded {
+	if c.Type != diffutils.LinesAdded {
 		t.Errorf("expected LinesAdded, got %v", c.Type)
 	}
 	if c.NewRange.Count != 1 {
@@ -135,7 +137,7 @@ func TestDiffLines_DeleteInMiddle(t *testing.T) {
 	old := []string{"line 1", "line 2", "line 3"}
 	new := []string{"line 1", "line 3"}
 
-	content, err := DiffLines(old, new, "delete-middle")
+	content, err := diffutils.DiffLines(old, new, "delete-middle")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -144,7 +146,7 @@ func TestDiffLines_DeleteInMiddle(t *testing.T) {
 		t.Fatalf("expected 1 change, got %d", len(content.Changes))
 	}
 	c := content.Changes[0]
-	if c.Type != LinesDeleted {
+	if c.Type != diffutils.LinesDeleted {
 		t.Errorf("expected LinesDeleted, got %v", c.Type)
 	}
 	if c.OldRange.Count != 1 {
@@ -156,21 +158,21 @@ func TestDiffLines_DeleteInMiddle(t *testing.T) {
 }
 
 func TestChangeType_String(t *testing.T) {
-	if LinesAdded.String() != "added" {
-		t.Errorf("expected 'added', got %q", LinesAdded.String())
+	if diffutils.LinesAdded.String() != "added" {
+		t.Errorf("expected 'added', got %q", diffutils.LinesAdded.String())
 	}
-	if LinesDeleted.String() != "deleted" {
-		t.Errorf("expected 'deleted', got %q", LinesDeleted.String())
+	if diffutils.LinesDeleted.String() != "deleted" {
+		t.Errorf("expected 'deleted', got %q", diffutils.LinesDeleted.String())
 	}
-	if ChangeType(99).String() != "unknown" {
-		t.Errorf("expected 'unknown', got %q", ChangeType(99).String())
+	if diffutils.ChangeType(99).String() != "unknown" {
+		t.Errorf("expected 'unknown', got %q", diffutils.ChangeType(99).String())
 	}
 }
 
 func TestSequenceMatcher_Ratio(t *testing.T) {
 	a := []string{"one", "two", "three"}
 	b := []string{"one", "two", "three"}
-	m := NewMatcher(a, b)
+	m := diffutils.NewMatcher(a, b)
 	ratio := m.Ratio()
 	if ratio != 1.0 {
 		t.Errorf("expected ratio 1.0 for identical sequences, got %f", ratio)
@@ -180,7 +182,7 @@ func TestSequenceMatcher_Ratio(t *testing.T) {
 func TestSequenceMatcher_GetOpCodes(t *testing.T) {
 	a := []string{"one", "two", "three"}
 	b := []string{"one", "TWO", "three"}
-	m := NewMatcher(a, b)
+	m := diffutils.NewMatcher(a, b)
 	ops := m.GetOpCodes()
 
 	if len(ops) == 0 {
@@ -200,14 +202,14 @@ func TestSequenceMatcher_GetOpCodes(t *testing.T) {
 }
 
 func TestGetUnifiedDiffString(t *testing.T) {
-	diff := UnifiedDiff{
+	diff := diffutils.UnifiedDiff{
 		A:        []string{"one\n", "two\n", "three\n"},
 		B:        []string{"one\n", "TWO\n", "three\n"},
 		FromFile: "a.txt",
 		ToFile:   "b.txt",
 		Context:  3,
 	}
-	result, err := GetUnifiedDiffString(diff)
+	result, err := diffutils.GetUnifiedDiffString(diff)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}

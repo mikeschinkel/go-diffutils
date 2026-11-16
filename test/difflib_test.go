@@ -1,8 +1,10 @@
-package diffutils
+package test
 
 import (
 	"errors"
 	"testing"
+
+	"github.com/mikeschinkel/go-diffutils"
 )
 
 var errWriteFailed = errors.New("write failed")
@@ -16,7 +18,7 @@ func (failingWriter) Write([]byte) (int, error) {
 }
 
 func TestWriteUnifiedDiff_ReportsFlushError(t *testing.T) {
-	err := WriteUnifiedDiff(failingWriter{}, UnifiedDiff{
+	err := diffutils.WriteUnifiedDiff(failingWriter{}, diffutils.UnifiedDiff{
 		A:        []string{"a\n"},
 		B:        []string{"b\n"},
 		FromFile: "old",
@@ -28,7 +30,7 @@ func TestWriteUnifiedDiff_ReportsFlushError(t *testing.T) {
 }
 
 func TestWriteContextDiff_ReportsFlushError(t *testing.T) {
-	err := WriteContextDiff(failingWriter{}, ContextDiff{
+	err := diffutils.WriteContextDiff(failingWriter{}, diffutils.ContextDiff{
 		A:        []string{"a\n"},
 		B:        []string{"b\n"},
 		FromFile: "old",

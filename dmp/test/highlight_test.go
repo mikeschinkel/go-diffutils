@@ -1,12 +1,14 @@
-package dmp
+package test
 
 import (
 	"strings"
 	"testing"
+
+	"github.com/mikeschinkel/go-diffutils/dmp"
 )
 
 func TestHighlighter_HighlightInline_Basic(t *testing.T) {
-	h := NewHighlighter(nil)
+	h := dmp.NewHighlighter(nil)
 	oldResult, newResult := h.HighlightInline("hello world", "hello there")
 
 	// Old result should contain "world" highlighted as deleted
@@ -28,7 +30,7 @@ func TestHighlighter_HighlightInline_Basic(t *testing.T) {
 }
 
 func TestHighlighter_HighlightInline_Identical(t *testing.T) {
-	h := NewHighlighter(nil)
+	h := dmp.NewHighlighter(nil)
 	oldResult, newResult := h.HighlightInline("same line", "same line")
 
 	// No highlighting for identical lines
@@ -44,7 +46,7 @@ func TestHighlighter_HighlightInline_Identical(t *testing.T) {
 }
 
 func TestHighlighter_HighlightInline_Empty(t *testing.T) {
-	h := NewHighlighter(nil)
+	h := dmp.NewHighlighter(nil)
 	oldResult, newResult := h.HighlightInline("", "added")
 
 	if oldResult != "" {
@@ -56,7 +58,7 @@ func TestHighlighter_HighlightInline_Empty(t *testing.T) {
 }
 
 func TestHighlighter_CustomColors(t *testing.T) {
-	h := NewHighlighter(&HighlighterArgs{
+	h := dmp.NewHighlighter(&dmp.HighlighterArgs{
 		DeletedColor:  "91", // Bright red
 		InsertedColor: "92", // Bright green
 	})

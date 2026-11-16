@@ -1,7 +1,9 @@
-package sgdiff
+package test
 
 import (
 	"testing"
+
+	"github.com/mikeschinkel/go-diffutils/sgdiff"
 )
 
 func TestParseUnifiedDiff_Simple(t *testing.T) {
@@ -14,7 +16,7 @@ func TestParseUnifiedDiff_Simple(t *testing.T) {
  func main() {
 `
 
-	contents, err := ParseUnifiedDiff(diffText)
+	contents, err := sgdiff.ParseUnifiedDiff(diffText)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -46,7 +48,7 @@ func TestParseUnifiedDiff_MultiFile(t *testing.T) {
 
 `
 
-	contents, err := ParseUnifiedDiff(diffText)
+	contents, err := sgdiff.ParseUnifiedDiff(diffText)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -62,7 +64,7 @@ func TestParseUnifiedDiff_MultiFile(t *testing.T) {
 }
 
 func TestParseUnifiedDiff_Empty(t *testing.T) {
-	contents, err := ParseUnifiedDiff("")
+	contents, err := sgdiff.ParseUnifiedDiff("")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -82,7 +84,7 @@ func TestParseUnifiedDiffWithContent(t *testing.T) {
 	oldFull := []string{"line1", "line2", "line3"}
 	newFull := []string{"line1", "line2", "inserted", "line3"}
 
-	content, err := ParseUnifiedDiffWithContent(diffText, oldFull, newFull)
+	content, err := sgdiff.ParseUnifiedDiffWithContent(diffText, oldFull, newFull)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
