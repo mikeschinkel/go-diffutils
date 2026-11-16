@@ -1,0 +1,1 @@
+E-2629 brings go-diffutils to the go-pkgs baseline, which includes regenerating test.yml and release.yml with gomion repo setup, so this task's work is done there.
