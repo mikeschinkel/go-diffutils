@@ -36,3 +36,7 @@ While planning E-2630, I listed 'a dt.Filepath would make go-diffutils require g
 ### [2026-11-29] Hand-edit generated workflows when the generator can't run
 E-2701 (go-diffutils example modules): the plan said regenerate the CI workflows with 'gomion repo setup' and never hand-edit them, but gomion would not build in this environment. I stopped and asked; Mike said to hand-edit them and called those plan items too pedantic. Why: a plan's 'use the generator, do not hand-edit' items are a means, not the goal. When the generator is unavailable, a hand edit that matches what it would produce gets the work done, so don't block on it.
 - **Project**: go-diffutils
+
+### [2026-11-29] Don't add exclusions that rule out the task's obvious follow-through
+On go-diffutils E-2705 (add line-number fields to DiffContent, which sgdiff needs as a published release), a planning session added exclusion P8 'Does not tag or release any module'. Mike later asked for a release script in the same task and had to withdraw P8, calling it 'overly pedantic' — he had overlooked it at approval. Reason: an exclusion that forbids the natural next step of the task (here, releasing the module the change exists to publish) adds no protection and costs a reconcile question. Exclusions should guard against real scope creep, not restate the obvious or fence off the work's own completion.
+- **Project**: go-diffutils
