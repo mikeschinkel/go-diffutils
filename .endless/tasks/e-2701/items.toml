@@ -62,3 +62,8 @@ statement = "Does not change any module's API"
 id = "P12"
 kind = "exclusion"
 statement = "Does not hand-edit the generated workflow files"
+
+[[item]]
+id = "P13"
+kind = "deliverable"
+statement = "Each example module's .gitignore keeps the binary go build writes there untracked"
