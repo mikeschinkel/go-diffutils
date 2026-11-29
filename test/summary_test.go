@@ -394,3 +394,206 @@ func TestChangeBlockSummary_Truncated(t *testing.T) {
 		})
 	}
 }
+
+// hunkNumbers returns the file line numbers of lines rebuilt from hunks
+// covering file lines first..first+n-1 of each [first, n] pair, in order.
+func hunkNumbers(hunks ...[2]int) []int {
+	var numbers []int
+	for _, h := range hunks {
+		for i := range h[1] {
+			numbers = append(numbers, h[0]+i)
+		}
+	}
+	return numbers
+}
+
+func TestSummarizeChangeBlocks_LineNumbers(t *testing.T) {
+	// Ten lines from two hunks: file lines 10-14 then 40-44, so a gap lies
+	// between entries 5 and 6 (1-based).
+	gap := hunkNumbers([2]int{10, 5}, [2]int{40, 5})
+
+	tests := []struct {
+		name    string
+		change  diffutils.DiffChange
+		numbers []int
+		args    *diffutils.ChangeBlockSummaryArgs
+		want    want
+	}{
+		{
+			name:    "context before stops at a gap",
+			change:  added(7, 1),
+			numbers: gap,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n6"},
+				changed: []string{"n7"},
+				after:   []string{"n8", "n9"},
+			},
+		},
+		{
+			name:    "context after stops at a gap",
+			change:  added(4, 1),
+			numbers: gap,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n2", "n3"},
+				changed: []string{"n4"},
+				after:   []string{"n5"},
+			},
+		},
+		{
+			name:    "block just after a gap has no context before",
+			change:  added(6, 2),
+			numbers: gap,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 2,
+				changed: []string{"n6", "n7"},
+				after:   []string{"n8", "n9"},
+			},
+		},
+		{
+			name:    "block just before a gap has no context after",
+			change:  added(4, 2),
+			numbers: gap,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 2,
+				before:  []string{"n2", "n3"},
+				changed: []string{"n4", "n5"},
+			},
+		},
+		{
+			name:    "a gap beyond the context limit changes nothing",
+			change:  added(2, 1),
+			numbers: gap,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n1"},
+				changed: []string{"n2"},
+				after:   []string{"n3", "n4"},
+			},
+		},
+		{
+			name:    "a gap inside a wider context cuts it",
+			change:  added(8, 1),
+			numbers: gap,
+			args: &diffutils.ChangeBlockSummaryArgs{
+				ContextBefore: intPtr(5),
+				ContextAfter:  intPtr(5),
+			},
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n6", "n7"},
+				changed: []string{"n8"},
+				after:   []string{"n9", "n10"},
+			},
+		},
+		{
+			name:    "zero-count block keeps context on each side of a gap at its position",
+			change:  added(6, 0),
+			numbers: gap,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 0,
+				before: []string{"n4", "n5"},
+				after:  []string{"n6", "n7"},
+			},
+		},
+		{
+			name:    "contiguous numbers not starting at 1 change nothing",
+			change:  added(5, 1),
+			numbers: hunkNumbers([2]int{100, 10}),
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n3", "n4"},
+				changed: []string{"n5"},
+				after:   []string{"n6", "n7"},
+			},
+		},
+		{
+			name:    "nil numbers leave context across the gap",
+			change:  added(6, 1),
+			numbers: nil,
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n4", "n5"},
+				changed: []string{"n6"},
+				after:   []string{"n7", "n8"},
+			},
+		},
+		{
+			name:    "numbers shorter than the lines are ignored",
+			change:  added(6, 1),
+			numbers: gap[:9],
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n4", "n5"},
+				changed: []string{"n6"},
+				after:   []string{"n7", "n8"},
+			},
+		},
+		{
+			name:    "numbers longer than the lines are ignored",
+			change:  added(6, 1),
+			numbers: append(slices.Clone(gap), 45),
+			want: want{
+				typ: diffutils.LinesAdded, lineCount: 1,
+				before:  []string{"n4", "n5"},
+				changed: []string{"n6"},
+				after:   []string{"n7", "n8"},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			content := &diffutils.DiffContent{
+				NewLines:       numbered("n", 10),
+				NewLineNumbers: tt.numbers,
+				Changes:        []diffutils.DiffChange{tt.change},
+			}
+			got := diffutils.SummarizeChangeBlocks(content, tt.args)
+			if len(got) != 1 {
+				t.Fatalf("got %d summaries, want 1", len(got))
+			}
+			checkSummary(t, got[0], tt.want)
+		})
+	}
+}
+
+func TestSummarizeChangeBlocks_LineNumbersFollowChangeType(t *testing.T) {
+	// OldLines has a gap between entries 3 and 4; NewLines has none. Each
+	// block's context follows only the numbers of the lines it reads.
+	content := &diffutils.DiffContent{
+		OldLines:       numbered("o", 6),
+		NewLines:       numbered("n", 6),
+		OldLineNumbers: hunkNumbers([2]int{1, 3}, [2]int{20, 3}),
+		NewLineNumbers: hunkNumbers([2]int{1, 6}),
+		Changes:        []diffutils.DiffChange{deleted(4, 1), added(4, 1)},
+	}
+
+	got := diffutils.SummarizeChangeBlocks(content, nil)
+	if len(got) != 2 {
+		t.Fatalf("got %d summaries, want 2", len(got))
+	}
+	checkSummary(t, got[0], want{
+		typ: diffutils.LinesDeleted, lineCount: 1,
+		changed: []string{"o4"},
+		after:   []string{"o5", "o6"},
+	})
+	checkSummary(t, got[1], want{
+		typ: diffutils.LinesAdded, lineCount: 1,
+		before:  []string{"n2", "n3"},
+		changed: []string{"n4"},
+		after:   []string{"n5", "n6"},
+	})
+}
+
+func TestDiffLines_LeavesLineNumbersNil(t *testing.T) {
+	content, err := diffutils.DiffLines([]string{"a", "b"}, []string{"a", "c"}, "x")
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if content.OldLineNumbers != nil || content.NewLineNumbers != nil {
+		t.Errorf("got OldLineNumbers %v, NewLineNumbers %v, want both nil",
+			content.OldLineNumbers, content.NewLineNumbers)
+	}
+}

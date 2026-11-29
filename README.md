@@ -66,6 +66,10 @@ Each summary holds:
 
 An added block reads `NewLines` and a deleted block reads `OldLines`. A range that runs past the end of its lines stops at the last line, with no error. A change of any other type yields a summary with that `Type` and no lines, so the result always lines up with `Changes`. A nil `DiffContent` returns nil.
 
+A change's `OldRange` and `NewRange` index `OldLines` and `NewLines`, not file lines. When those lines hold only part of a file, such as the lines of a unified diff's hunks, `OldLineNumbers` and `NewLineNumbers` give each entry's line number in its file. A nil slice means entry i is file line i+1, which is what `DiffLines` produces; a non-nil slice has one entry per line.
+
+When the line-number slice for the lines a block reads is set, `ContextBefore` and `ContextAfter` stop where two neighbouring lines' numbers differ by more than 1, so context never runs across the gap between two hunks. A block whose first line follows a gap gets no context before, and one whose last line precedes a gap gets no context after. A nil slice, or one whose length differs from its lines, leaves context as described above.
+
 `ChangeBlockSummaryArgs` sets the limits. Each field is an `*int`: nil takes the default, and any other value is used as given, so 0 means 0.
 
 | Field            | Default | Meaning |

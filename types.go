@@ -2,11 +2,19 @@ package diffutils
 
 // DiffContent holds diff data for two versions of text.
 // It is the canonical interchange type for all diff operations in this package.
+//
+// Each DiffChange's OldRange and NewRange index OldLines and NewLines, never
+// file lines. When OldLines or NewLines holds only part of a file, such as the
+// lines of a unified diff's hunks, OldLineNumbers and NewLineNumbers give each
+// entry's line number in its file. A nil slice means entry i is file line i+1;
+// a non-nil slice has one entry per line.
 type DiffContent struct {
-	OldLines []string     // Full "before" content, one entry per line
-	NewLines []string     // Full "after" content, one entry per line
-	Changes  []DiffChange // Change blocks (additions and deletions)
-	Label    string       // Display label (filename, path, etc.)
+	OldLines       []string     // "Before" lines, one entry per line
+	NewLines       []string     // "After" lines, one entry per line
+	OldLineNumbers []int        // File line number of each OldLines entry; nil means i+1
+	NewLineNumbers []int        // File line number of each NewLines entry; nil means i+1
+	Changes        []DiffChange // Change blocks (additions and deletions)
+	Label          string       // Display label (filename, path, etc.)
 }
 
 // DiffChange represents a contiguous block of added or deleted lines.
@@ -38,8 +46,10 @@ func (ct ChangeType) String() string {
 	}
 }
 
-// LineRange is a 1-based line range.
+// LineRange is a 1-based range of a DiffContent's lines: Start 1 is the first
+// entry of OldLines or NewLines. OldLineNumbers and NewLineNumbers map an entry
+// to its file line.
 type LineRange struct {
-	Start int // 1-based line number where range starts
+	Start int // 1-based index of the range's first line in OldLines or NewLines
 	Count int // Number of lines in the range
 }

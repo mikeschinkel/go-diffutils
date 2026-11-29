@@ -1,0 +1,57 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2705 and records what was true when E-2705
+# landed. Edit it only if you ARE E-2705. If your change breaks a check
+# here, leave it alone — see .endless/tasks/CLAUDE.md.
+schema = 1
+task   = "E-2705"
+
+# ── Fail fast: the summary tests, gap and no-gap cases (P3, P4) ──
+
+[[check]]
+name   = "test/ summary tests pass, including line-number context"
+runner = "gotest"
+dir    = "test"
+paths  = ["./..."]
+
+# ── P1: the fields exist with the stated type ──
+
+[[check]]
+name   = "DiffContent declares OldLineNumbers and NewLineNumbers as []int"
+sh     = "grep -cE '^\\s+(Old|New)LineNumbers\\s+\\[\\]int\\s' types.go"
+equals = "2"
+
+# ── P2: doc comments say ranges index the lines, not file lines ──
+
+[[check]]
+name     = "DiffContent's doc says the ranges index OldLines and NewLines, never file lines"
+sh       = "grep -B12 '^type DiffContent struct' types.go | tr -d '/\\n' | tr -s ' '"
+contains = "OldRange and NewRange index OldLines and NewLines, never file lines"
+
+[[check]]
+name     = "LineRange's doc says Start indexes OldLines or NewLines"
+sh       = "grep -A3 '^type LineRange struct' types.go"
+contains = "1-based index of the range's first line in OldLines or NewLines"
+
+# ── P5: README documents both fields and where context stops ──
+
+[[check]]
+name = "README's Summarizing section names both fields and the gap rule"
+sh   = "sed -n '/^## Summarizing change blocks/,/^## /p' README.md | grep -q 'OldLineNumbers' && sed -n '/^## Summarizing change blocks/,/^## /p' README.md | grep -q 'NewLineNumbers' && sed -n '/^## Summarizing change blocks/,/^## /p' README.md | grep -q 'differ by more than 1'"
+
+# ── P6: just ensure-valid passes ──
+
+[[check]]
+name = "just ensure-valid passes (tidy, test, lint, vet in every module)"
+sh   = "just ensure-valid >/dev/null 2>&1"
+
+# ── P7, P8: sgdiff and dmp untouched, no tags ──
+
+[[check]]
+name   = "no file under sgdiff/ or dmp/ changed on this branch"
+sh     = "git diff --name-only main...HEAD -- sgdiff dmp"
+equals = ""
+
+[[check]]
+name   = "this branch adds no tag"
+sh     = "for c in $(git rev-list main..HEAD); do git tag --points-at \"$c\"; done"
+equals = ""

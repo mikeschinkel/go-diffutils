@@ -47,7 +47,12 @@ type summaryLimits struct {
 // SummarizeChangeBlocks returns one ChangeBlockSummary per entry of
 // content.Changes, in the same order. An added block reads NewLines over its
 // NewRange, and a deleted block reads OldLines over its OldRange. A range that
-// runs past the end of its lines stops at the last line. A change of any other
+// runs past the end of its lines stops at the last line. When the line-number
+// slice for the lines a block reads (NewLineNumbers or OldLineNumbers) has one
+// entry per line, ContextBefore and ContextAfter stop where two neighbouring
+// lines' file line numbers differ by more than 1, so context never spans a gap
+// between hunks; a nil slice, or one whose length differs from its lines,
+// leaves context unbounded by line numbers. A change of any other
 // type yields a summary with that Type, a LineCount of 0 and no lines, so the
 // result stays aligned with Changes. A nil content returns nil, and a nil args
 // takes every default.
@@ -93,17 +98,21 @@ func intOrDefault(value *int, def int) int {
 // summarizeChangeBlock builds the summary of one change.
 func summarizeChangeBlock(content *DiffContent, change DiffChange, limits summaryLimits) (summary ChangeBlockSummary) {
 	var lines []string
+	var numbers []int
 	var lineRange LineRange
 	var start, end, shown int
+	var hasFirst, hasLast bool
 
 	summary.Type = change.Type
 
 	switch change.Type {
 	case LinesAdded:
 		lines = content.NewLines
+		numbers = content.NewLineNumbers
 		lineRange = change.NewRange
 	case LinesDeleted:
 		lines = content.OldLines
+		numbers = content.OldLineNumbers
 		lineRange = change.OldRange
 	default:
 		goto end
@@ -120,9 +129,18 @@ func summarizeChangeBlock(content *DiffContent, change DiffChange, limits summar
 		shown = limits.truncatedLines
 	}
 
-	summary.ContextBefore = linesBetween(lines, start-limits.contextBefore, start)
+	if len(numbers) != len(lines) {
+		numbers = nil
+	}
+
+	// A block line on the context's side anchors it: context must reach that
+	// line with no gap. Without one, the nearest context line anchors itself.
+	hasFirst = summary.LineCount > 0 && start < len(lines)
+	hasLast = summary.LineCount > 0 && end-1 < len(lines)
+
+	summary.ContextBefore = linesBetween(lines, contextFrom(numbers, start-limits.contextBefore, start, hasFirst), start)
 	summary.ChangedLines = linesBetween(lines, start, min(start+shown, end))
-	summary.ContextAfter = linesBetween(lines, end, end+limits.contextAfter)
+	summary.ContextAfter = linesBetween(lines, end, contextTo(numbers, end, end+limits.contextAfter, hasLast))
 
 end:
 	return summary
@@ -138,4 +156,66 @@ func linesBetween(lines []string, from, to int) []string {
 		return nil
 	}
 	return slices.Clone(lines[from:to])
+}
+
+// contextFrom returns the first index of the context before a block starting
+// at index start, moved up from from past any gap in numbers between from and
+// the block. With anchored, the block's first line (numbers[start]) must
+// follow the context with no gap. A nil numbers returns from unchanged.
+func contextFrom(numbers []int, from, start int, anchored bool) int {
+	var k int
+
+	from = max(from, 0)
+	if numbers == nil || from >= start {
+		goto end
+	}
+
+	// k is the earliest index known to join the block with no gap
+	k = min(start, len(numbers))
+	if !anchored {
+		k--
+	}
+	for k > from && contiguous(numbers, k-1, k) {
+		k--
+	}
+	from = max(k, from)
+
+end:
+	return from
+}
+
+// contextTo returns the index just past the context after a block ending
+// before index end, moved down from to at the first gap in numbers between the
+// block and to. With anchored, the block's last line (numbers[end-1]) must
+// precede the context with no gap. A nil numbers returns to unchanged.
+func contextTo(numbers []int, end, to int, anchored bool) int {
+	var k int
+
+	if numbers == nil {
+		goto end
+	}
+	to = min(to, len(numbers))
+	if end >= to {
+		goto end
+	}
+
+	// k is the latest index known to join the block with no gap
+	k = end
+	if anchored {
+		k--
+	}
+	for k+1 < to && contiguous(numbers, k, k+1) {
+		k++
+	}
+	to = k + 1
+
+end:
+	return to
+}
+
+// contiguous reports whether the file line numbers at indexes i and j differ
+// by at most 1.
+func contiguous(numbers []int, i, j int) bool {
+	d := numbers[j] - numbers[i]
+	return d >= -1 && d <= 1
 }
