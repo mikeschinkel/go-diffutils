@@ -9,7 +9,7 @@ replace (
 )
 
 require (
-	github.com/mikeschinkel/go-diffutils v0.1.0
+	github.com/mikeschinkel/go-diffutils v0.2.0
 	github.com/mikeschinkel/go-diffutils/dmp v0.1.0
 	github.com/mikeschinkel/go-diffutils/sgdiff v0.1.0
 )

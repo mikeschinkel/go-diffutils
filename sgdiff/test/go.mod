@@ -5,7 +5,7 @@ go 1.27.0
 replace github.com/mikeschinkel/go-diffutils/sgdiff => ..
 
 require (
-	github.com/mikeschinkel/go-diffutils v0.0.0-20261027080818-3113139ed180
+	github.com/mikeschinkel/go-diffutils v0.2.0
 	github.com/mikeschinkel/go-diffutils/sgdiff v0.0.0-00010101000000-000000000000
 )
 
