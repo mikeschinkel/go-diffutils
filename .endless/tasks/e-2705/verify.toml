@@ -55,3 +55,29 @@ equals = ""
 name   = "this branch adds no tag"
 sh     = "for c in $(git rev-list main..HEAD); do git tag --points-at \"$c\"; done"
 equals = ""
+
+# ── P9: release.sh is ready to release the root module (P10, post-land, runs it) ──
+
+[[check]]
+name = "release.sh: bash -n parses it and shellcheck finds nothing"
+sh   = "bash -n \"$ENDLESS_VERIFY_DIR\"/release.sh && shellcheck \"$ENDLESS_VERIFY_DIR\"/release.sh"
+
+[[check]]
+name   = "release.sh: names E-2705's landed commit, which is on main"
+sh     = "c=$(sed -n 's/^LANDED_COMMIT=\"\\(.*\\)\"$/\\1/p' \"$ENDLESS_VERIFY_DIR\"/release.sh); git merge-base --is-ancestor \"$c\" main && git log -1 --format=%s \"$c\""
+equals = "E-2705: Add file line numbers to DiffContent"
+
+[[check]]
+name   = "release.sh: dispatches module=root, and release.yml offers root"
+sh     = "grep -c '^MODULE=\"root\"$' \"$ENDLESS_VERIFY_DIR\"/release.sh; grep -A8 '^      module:' .github/workflows/release.yml | grep -c -- '- root$'"
+equals = "1\n1"
+
+[[check]]
+name   = "release.yml reads the description from env, so release.sh sends it unescaped"
+sh     = "grep -c 'DESCRIPTION: \\${{ inputs.description }}' .github/workflows/release.yml; grep -c 'echo \"\\$DESCRIPTION\"' .github/workflows/release.yml; grep -c 'description=\"\\$DESCRIPTION\"' \"$ENDLESS_VERIFY_DIR\"/release.sh"
+equals = "1\n1\n1"
+
+[[check]]
+name   = "release.sh: the description survives release.yml's echo unchanged"
+sh     = "f=\"$ENDLESS_VERIFY_DIR\"/release.sh; eval \"D=$(sed -n 's/^DESCRIPTION=//p' \"$f\")\"; out=$(DESCRIPTION=\"$D\" bash -c 'echo \"$DESCRIPTION\"'); [ \"$out\" = \"$D\" ] && echo same"
+equals = "same"
