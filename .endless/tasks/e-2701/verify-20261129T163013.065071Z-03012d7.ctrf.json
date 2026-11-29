@@ -1,0 +1,233 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1795969785926,
+      "stop": 1795969813058
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/examples/highlight)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/examples/highlight)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (examples/diff_lines)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (examples/diff_lines)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (examples/full_flow)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (examples/full_flow)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/examples/parse)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/examples/parse)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "Example",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "example/diff_lines"
+        ],
+        "labels": {
+          "check": "examples/diff_lines prints its DiffLines changes and summaries"
+        }
+      },
+      {
+        "name": "Example",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "example/full_flow"
+        ],
+        "labels": {
+          "check": "examples/full_flow parses, summarizes and highlights"
+        }
+      },
+      {
+        "name": "Example",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "example/highlight"
+        ],
+        "labels": {
+          "check": "dmp/examples/highlight prints highlighted line pairs"
+        }
+      },
+      {
+        "name": "Example",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "example/parse"
+        ],
+        "labels": {
+          "check": "sgdiff/examples/parse prints each parsed file's changes"
+        }
+      },
+      {
+        "name": "every example module has an Example that calls main() and asserts // Output:",
+        "status": "passed",
+        "duration": 23,
+        "labels": {
+          "check": "every example module has an Example that calls main() and asserts // Output:"
+        }
+      },
+      {
+        "name": "a changed printed line fails each example's test",
+        "status": "passed",
+        "duration": 2308,
+        "labels": {
+          "check": "a changed printed line fails each example's test"
+        }
+      },
+      {
+        "name": "each example's replaces point at the modules it shows, in this commit",
+        "status": "passed",
+        "duration": 112,
+        "labels": {
+          "check": "each example's replaces point at the modules it shows, in this commit"
+        }
+      },
+      {
+        "name": "the justfile's module list includes every example module",
+        "status": "passed",
+        "duration": 26,
+        "labels": {
+          "check": "the justfile's module list includes every example module"
+        }
+      },
+      {
+        "name": "every module is tidy, vets and lints clean with GOWORK=off",
+        "status": "passed",
+        "duration": 22790,
+        "labels": {
+          "check": "every module is tidy, vets and lints clean with GOWORK=off"
+        }
+      },
+      {
+        "name": "test.yml has an examples job that builds and tests every example module",
+        "status": "passed",
+        "duration": 22,
+        "labels": {
+          "check": "test.yml has an examples job that builds and tests every example module"
+        }
+      },
+      {
+        "name": "test.yml checks the example modules are tidy",
+        "status": "passed",
+        "duration": 12,
+        "labels": {
+          "check": "test.yml checks the example modules are tidy"
+        }
+      },
+      {
+        "name": "release.yml names each module's own examples and tests them",
+        "status": "passed",
+        "duration": 18,
+        "labels": {
+          "check": "release.yml names each module's own examples and tests them"
+        }
+      },
+      {
+        "name": "READMEs link their modules' examples",
+        "status": "passed",
+        "duration": 23,
+        "labels": {
+          "check": "READMEs link their modules' examples"
+        }
+      },
+      {
+        "name": "no library .go file changed on this branch",
+        "status": "passed",
+        "duration": 24,
+        "labels": {
+          "check": "no library .go file changed on this branch"
+        }
+      },
+      {
+        "name": "go build in each example leaves git status clean",
+        "status": "passed",
+        "duration": 1493,
+        "labels": {
+          "check": "go build in each example leaves git status clean"
+        }
+      }
+    ]
+  }
+}
