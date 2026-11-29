@@ -1,0 +1,323 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1795977564371,
+      "stop": 1795977580599
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/examples/highlight)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/examples/highlight)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (examples/diff_lines)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (examples/diff_lines)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (examples/full_flow)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (examples/full_flow)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/examples/parse)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/examples/parse)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_Simple",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_MultiFile",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_Empty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiffWithContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_RangesIndexRebuiltLines/hunk_past_line_1",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_RangesIndexRebuiltLines/two_hunks",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_RangesIndexRebuiltLines/second_file_of_two",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "TestParseUnifiedDiff_RangesIndexRebuiltLines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/sgdiff/test"
+        ],
+        "labels": {
+          "check": "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+        }
+      },
+      {
+        "name": "sgdiff/test passes as a consumer builds it, with GOWORK=off",
+        "status": "passed",
+        "duration": 733,
+        "labels": {
+          "check": "sgdiff/test passes as a consumer builds it, with GOWORK=off"
+        }
+      },
+      {
+        "name": "sgdiff/go.mod requires go-diffutils v0.2.0",
+        "status": "passed",
+        "duration": 22,
+        "labels": {
+          "check": "sgdiff/go.mod requires go-diffutils v0.2.0"
+        }
+      },
+      {
+        "name": "sgdiff/go.mod has no replace directive",
+        "status": "passed",
+        "duration": 10,
+        "labels": {
+          "check": "sgdiff/go.mod has no replace directive"
+        }
+      },
+      {
+        "name": "sgdiff/test/go.mod requires go-diffutils v0.2.0 and replaces only sgdiff",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": "sgdiff/test/go.mod requires go-diffutils v0.2.0 and replaces only sgdiff"
+        }
+      },
+      {
+        "name": "sgdiff builds with GOWORK=off",
+        "status": "passed",
+        "duration": 50,
+        "labels": {
+          "check": "sgdiff builds with GOWORK=off"
+        }
+      },
+      {
+        "name": "ParseUnifiedDiff's doc says ranges index the rebuilt lines",
+        "status": "passed",
+        "duration": 6,
+        "labels": {
+          "check": "ParseUnifiedDiff's doc says ranges index the rebuilt lines"
+        }
+      },
+      {
+        "name": "ParseUnifiedDiff's doc says the line-number fields give file line numbers",
+        "status": "passed",
+        "duration": 5,
+        "labels": {
+          "check": "ParseUnifiedDiff's doc says the line-number fields give file line numbers"
+        }
+      },
+      {
+        "name": "sgdiff/README.md says ranges index the rebuilt lines",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "sgdiff/README.md says ranges index the rebuilt lines"
+        }
+      },
+      {
+        "name": "sgdiff/README.md says the line-number fields give file line numbers",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "sgdiff/README.md says the line-number fields give file line numbers"
+        }
+      },
+      {
+        "name": "Example",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "example/parse"
+        ],
+        "labels": {
+          "check": "sgdiff/examples/parse prints file line numbers, and its Example passes"
+        }
+      },
+      {
+        "name": "the parse Example asserts notes.txt's file lines 8–11",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "the parse Example asserts notes.txt's file lines 8–11"
+        }
+      },
+      {
+        "name": "Example",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "example/full_flow"
+        ],
+        "labels": {
+          "check": "examples/full_flow's Example passes"
+        }
+      },
+      {
+        "name": "examples/full_flow's patch starts past line 1",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "examples/full_flow's patch starts past line 1"
+        }
+      },
+      {
+        "name": "just ensure-valid passes (tidy, test, lint, vet in every module)",
+        "status": "passed",
+        "duration": 15126,
+        "labels": {
+          "check": "just ensure-valid passes (tidy, test, lint, vet in every module)"
+        }
+      },
+      {
+        "name": "the branch changes nothing outside sgdiff/, examples/ and .endless/ (root module and dmp untouched)",
+        "status": "passed",
+        "duration": 17,
+        "labels": {
+          "check": "the branch changes nothing outside sgdiff/, examples/ and .endless/ (root module and dmp untouched)"
+        }
+      },
+      {
+        "name": "this branch adds no tag",
+        "status": "passed",
+        "duration": 31,
+        "labels": {
+          "check": "this branch adds no tag"
+        }
+      }
+    ]
+  }
+}
