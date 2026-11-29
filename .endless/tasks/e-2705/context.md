@@ -1,0 +1,1 @@
+Split out of E-2704 on Mike's answer. sgdiff's ParseUnifiedDiff rebuilds lines from hunks only, so its ranges cannot both index those lines and give file line numbers. Mike chose: ranges index the rebuilt lines, and DiffContent carries each line's file line number. sgdiff requires a published root version, so this lands and is released first.
