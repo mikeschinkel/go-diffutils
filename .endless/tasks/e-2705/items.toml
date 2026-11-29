@@ -41,11 +41,6 @@ kind = "exclusion"
 statement = "Does not change sgdiff or dmp; sgdiff's use of the fields is E-2704"
 
 [[item]]
-id = "P8"
-kind = "exclusion"
-statement = "Does not tag or release any module"
-
-[[item]]
 id = "P9"
 kind = "deliverable"
 statement = ".endless/tasks/e-2705/release.sh releases the root module v0.2.0 through release.yml, refusing unless v0.1.0 is the latest root tag and origin's main holds E-2705's landed commit"
