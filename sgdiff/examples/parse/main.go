@@ -1,6 +1,7 @@
 // Command parse parses a unified diff of two files with
 // sgdiff.ParseUnifiedDiff and prints the DiffContent it returns for each file:
-// its label, the lines rebuilt from the hunks, and its change blocks.
+// its label, the lines rebuilt from the hunks with their file line numbers,
+// and its change blocks, whose ranges index the rebuilt lines.
 package main
 
 import (
@@ -22,7 +23,7 @@ const patch = `diff --git a/greet.go b/greet.go
 diff --git a/notes.txt b/notes.txt
 --- a/notes.txt
 +++ b/notes.txt
-@@ -1,2 +1,4 @@
+@@ -8,2 +8,4 @@
  first note
 +second note
 +third note
@@ -40,6 +41,8 @@ func main() {
 		fmt.Println()
 		fmt.Printf("%s: %d old lines, %d new lines\n",
 			content.Label, len(content.OldLines), len(content.NewLines))
+		fmt.Printf("  old file lines %v, new file lines %v\n",
+			content.OldLineNumbers, content.NewLineNumbers)
 		for _, change := range content.Changes {
 			fmt.Printf("  %s: old %d+%d, new %d+%d\n",
 				change.Type,

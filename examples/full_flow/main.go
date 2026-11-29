@@ -13,10 +13,12 @@ import (
 	"github.com/mikeschinkel/go-diffutils/sgdiff"
 )
 
-// patch replaces two lines of config.yaml and adds a third.
+// patch replaces two lines of config.yaml and adds a third, in a hunk that
+// starts at line 12, so the change ranges index the rebuilt lines rather
+// than the file's.
 const patch = `--- a/config.yaml
 +++ b/config.yaml
-@@ -1,4 +1,5 @@
+@@ -12,4 +12,5 @@
  server:
 -  host: localhost
 -  port: 8080
