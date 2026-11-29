@@ -1,0 +1,762 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 72,
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1795973424286,
+      "stop": 1795973439248
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/examples/highlight)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/examples/highlight)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (dmp/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (dmp/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (examples/diff_lines)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (examples/diff_lines)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (examples/full_flow)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (examples/full_flow)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/examples/parse)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/examples/parse)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (sgdiff/test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (sgdiff/test)"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestDiffLines_BothEmpty",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_Identical",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_AllNew",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_AllDeleted",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_Mixed",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_InsertInMiddle",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_DeleteInMiddle",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestChangeType_String",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSequenceMatcher_Ratio",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSequenceMatcher_GetOpCodes",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestGetUnifiedDiffString",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestWriteUnifiedDiff_ReportsFlushError",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestWriteContextDiff_ReportsFlushError",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/added_block_reads_NewLines_with_context_on_both_sides",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/deleted_block_reads_OldLines_with_context_on_both_sides",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/5-line_block_is_shown_in_full",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/6-line_block_shows_its_first_3_lines_and_is_truncated",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/block_at_the_first_line_has_no_context_before",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/block_at_the_second_line_has_one_context_line_before",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/block_at_the_last_lines_has_no_context_after",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/range_running_past_the_end_stops_at_the_last_line",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/range_starting_past_the_end_yields_no_lines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/zero-count_block_keeps_context_around_its_position",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/nil_args_takes_every_default",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/empty_args_takes_every_default",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/ContextBefore_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/ContextAfter_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/MaxFullLines_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/TruncatedLines_set_alone_leaves_the_rest_at_defaults",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/context_set_to_0_means_no_context",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/MaxFullLines_set_to_0_truncates_a_4-line_block",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks/TruncatedLines_set_to_0_shows_no_lines_of_a_long_block",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_NilContent",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_UnknownTypeKeepsAlignment",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_FromDiffLines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_CopiesLines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated/zero_value",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated/all_lines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated/fewer_lines",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestChangeBlockSummary_Truncated",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/context_before_stops_at_a_gap",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/context_after_stops_at_a_gap",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/block_just_after_a_gap_has_no_context_before",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/block_just_before_a_gap_has_no_context_after",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/a_gap_beyond_the_context_limit_changes_nothing",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/a_gap_inside_a_wider_context_cuts_it",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/zero-count_block_keeps_context_on_each_side_of_a_gap_at_its_position",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/contiguous_numbers_not_starting_at_1_change_nothing",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/nil_numbers_leave_context_across_the_gap",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/numbers_shorter_than_the_lines_are_ignored",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers/numbers_longer_than_the_lines_are_ignored",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbers",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestSummarizeChangeBlocks_LineNumbersFollowChangeType",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "TestDiffLines_LeavesLineNumbersNil",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-diffutils/test"
+        ],
+        "labels": {
+          "check": "test/ summary tests pass, including line-number context"
+        }
+      },
+      {
+        "name": "DiffContent declares OldLineNumbers and NewLineNumbers as []int",
+        "status": "passed",
+        "duration": 5,
+        "labels": {
+          "check": "DiffContent declares OldLineNumbers and NewLineNumbers as []int"
+        }
+      },
+      {
+        "name": "DiffContent's doc says the ranges index OldLines and NewLines, never file lines",
+        "status": "passed",
+        "duration": 5,
+        "labels": {
+          "check": "DiffContent's doc says the ranges index OldLines and NewLines, never file lines"
+        }
+      },
+      {
+        "name": "LineRange's doc says Start indexes OldLines or NewLines",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "LineRange's doc says Start indexes OldLines or NewLines"
+        }
+      },
+      {
+        "name": "README's Summarizing section names both fields and the gap rule",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": "README's Summarizing section names both fields and the gap rule"
+        }
+      },
+      {
+        "name": "just ensure-valid passes (tidy, test, lint, vet in every module)",
+        "status": "passed",
+        "duration": 14906,
+        "labels": {
+          "check": "just ensure-valid passes (tidy, test, lint, vet in every module)"
+        }
+      },
+      {
+        "name": "no file under sgdiff/ or dmp/ changed on this branch",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "no file under sgdiff/ or dmp/ changed on this branch"
+        }
+      },
+      {
+        "name": "this branch adds no tag",
+        "status": "passed",
+        "duration": 14,
+        "labels": {
+          "check": "this branch adds no tag"
+        }
+      }
+    ]
+  }
+}
