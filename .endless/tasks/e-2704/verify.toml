@@ -1,0 +1,103 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2704 and records what was true when E-2704
+# landed. Edit it only if you ARE E-2704. If your change breaks a check
+# here, leave it alone — see .endless/tasks/CLAUDE.md.
+schema = 1
+task   = "E-2704"
+
+# ── Fail fast: sgdiff's tests — ranges, line numbers, summaries (P1–P4) ──
+
+[[check]]
+name   = "sgdiff/test passes, including the hunk-past-line-1, two-hunk and two-file cases"
+runner = "gotest"
+dir    = "sgdiff/test"
+paths  = ["./..."]
+
+[[check]]
+name = "sgdiff/test passes as a consumer builds it, with GOWORK=off"
+sh   = "cd sgdiff/test && GOWORK=off go test -count=1 -run 'TestParseUnifiedDiff' ./... >/dev/null 2>&1"
+
+# ── P5: sgdiff and sgdiff/test require root v0.2.0, with no replace of it ──
+
+[[check]]
+name   = "sgdiff/go.mod requires go-diffutils v0.2.0"
+sh     = "GOWORK=off go mod edit -json sgdiff/go.mod | jq -r '.Require[] | select(.Path == \"github.com/mikeschinkel/go-diffutils\") | .Version'"
+equals = "v0.2.0"
+
+[[check]]
+name   = "sgdiff/go.mod has no replace directive"
+sh     = "GOWORK=off go mod edit -json sgdiff/go.mod | jq -r '.Replace // [] | length'"
+equals = "0"
+
+[[check]]
+name   = "sgdiff/test/go.mod requires go-diffutils v0.2.0 and replaces only sgdiff"
+sh     = "GOWORK=off go mod edit -json sgdiff/test/go.mod | jq -r '[(.Require[] | select(.Path == \"github.com/mikeschinkel/go-diffutils\") | .Version), (.Replace // [] | map(.Old.Path) | join(\",\"))] | join(\" \")'"
+equals = "v0.2.0 github.com/mikeschinkel/go-diffutils/sgdiff"
+
+[[check]]
+name = "sgdiff builds with GOWORK=off"
+sh   = "cd sgdiff && GOWORK=off go build ./... >/dev/null 2>&1"
+
+# ── P6: doc comment and README say how ranges and line numbers count ──
+
+[[check]]
+name     = "ParseUnifiedDiff's doc says ranges index the rebuilt lines"
+sh       = "grep -B8 '^func ParseUnifiedDiff(' sgdiff/parse.go | tr -d '/\\n' | tr -s ' '"
+contains = "OldRange and NewRange are 1-based indexes into those rebuilt lines"
+
+[[check]]
+name     = "ParseUnifiedDiff's doc says the line-number fields give file line numbers"
+sh       = "grep -B8 '^func ParseUnifiedDiff(' sgdiff/parse.go | tr -d '/\\n' | tr -s ' '"
+contains = "OldLineNumbers and NewLineNumbers give each rebuilt line's line number in its file"
+
+[[check]]
+name     = "sgdiff/README.md says ranges index the rebuilt lines"
+sh       = "cat sgdiff/README.md"
+contains = "index those rebuilt lines (1-based)"
+
+[[check]]
+name     = "sgdiff/README.md says the line-number fields give file line numbers"
+sh       = "cat sgdiff/README.md"
+contains = "`OldLineNumbers` and `NewLineNumbers` give each rebuilt line's line number in its file"
+
+# ── P7: the examples show the new numbering and assert it ──
+
+[[check]]
+name   = "sgdiff/examples/parse prints file line numbers, and its Example passes"
+runner = "gotest"
+dir    = "sgdiff/examples/parse"
+paths  = ["./..."]
+
+[[check]]
+name     = "the parse Example asserts notes.txt's file lines 8–11"
+sh       = "cat sgdiff/examples/parse/main_test.go"
+contains = "old file lines [8 9], new file lines [8 9 10 11]"
+
+[[check]]
+name   = "examples/full_flow's Example passes"
+runner = "gotest"
+dir    = "examples/full_flow"
+paths  = ["./..."]
+
+[[check]]
+name     = "examples/full_flow's patch starts past line 1"
+sh       = "cat examples/full_flow/main.go"
+contains = "@@ -12,4 +12,5 @@"
+
+# ── P8: just ensure-valid passes ──
+
+[[check]]
+name = "just ensure-valid passes (tidy, test, lint, vet in every module)"
+sh   = "just ensure-valid >/dev/null 2>&1"
+
+# ── P9, P10: root and dmp untouched, no tags ──
+
+[[check]]
+name   = "the branch changes nothing outside sgdiff/, examples/ and .endless/ (root module and dmp untouched)"
+sh     = "git diff --name-only main...HEAD -- . ':(exclude)sgdiff' ':(exclude)examples' ':(exclude).endless'"
+equals = ""
+
+[[check]]
+name   = "this branch adds no tag"
+sh     = "for c in $(git rev-list main..HEAD); do git tag --points-at \"$c\"; done"
+equals = ""
