@@ -28,6 +28,10 @@ When you have both files in full, `ParseUnifiedDiffWithContent` lays the first f
 content, err := sgdiff.ParseUnifiedDiffWithContent(patchText, oldLines, newLines)
 ```
 
+## Example
+
+[examples/parse](examples/parse/main.go) parses a two-file unified diff and prints each file's label, how many lines it rebuilt, and its change blocks. Run it with `go run .` in that directory.
+
 ## License
 
 MIT; see [LICENSE](../LICENSE).

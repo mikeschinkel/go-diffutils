@@ -22,6 +22,15 @@ go get github.com/mikeschinkel/go-diffutils/sgdiff
 
 Root is tagged `vX.Y.Z`; dmp and sgdiff are tagged `dmp/vX.Y.Z` and `sgdiff/vX.Y.Z`. All three are provisional as of v0.1.0: the API may change in minor releases.
 
+## Examples
+
+Each example is a runnable module whose test checks everything it prints:
+
+- [examples/diff_lines](examples/diff_lines/main.go) compares two texts with `DiffLines` and prints each change block and its summary.
+- [examples/full_flow](examples/full_flow/main.go) parses a unified diff with sgdiff, summarizes its change blocks, and highlights the characters that changed with dmp.
+
+[dmp](dmp/README.md#example) and [sgdiff](sgdiff/README.md#example) each have an example of their own. Run one with `go run .` in its directory.
+
 ## Why the adapters exist
 
 `DiffContent` is the one type that code consuming diffs reads, such as a diff viewer or a summary. The adapters let a `DiffContent` come from any source rather than from one tool: `DiffLines` compares two texts you already hold, [sgdiff](sgdiff/README.md) parses diff text such as a `.patch` file or `git diff` output, and a git library can convert its own changes (go-gitutil's `FileChanges.ToDiffContent` does). [dmp](dmp/README.md) works in the other direction, adding character-level highlighting within changed lines for whatever displays them.
@@ -76,6 +85,8 @@ summaries := diffutils.SummarizeChangeBlocks(content, &diffutils.ChangeBlockSumm
 ## Local Development
 
 dmp and sgdiff require a **published** version of the root module and carry no `replace` directive, because a consumer never sees a replace — only the require — and a replace would let a wrong require go unnoticed.
+
+The example modules are the exception. They are never released, so each `replace`s the modules it shows with their directories, and CI tests them against the same commit's code.
 
 To build every module from the code on disk, create a Go workspace:
 

@@ -28,6 +28,10 @@ h := dmp.NewHighlighter(&dmp.HighlighterArgs{
 })
 ```
 
+## Example
+
+[examples/highlight](examples/highlight/main.go) highlights two pairs of changed lines with the default colors and one with custom colors, printing each result with `%q` so the ANSI codes show. Run it with `go run .` in that directory.
+
 ## License
 
 MIT; see [LICENSE](../LICENSE).
