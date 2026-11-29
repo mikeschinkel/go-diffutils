@@ -50,3 +50,9 @@ id = "P9"
 kind = "deliverable"
 statement = ".endless/tasks/e-2705/release.sh releases the root module v0.2.0 through release.yml, refusing unless v0.1.0 is the latest root tag and origin's main holds E-2705's landed commit"
 verify = "endless task verify E-2705"
+
+[[item]]
+id = "P10"
+kind = "deliverable"
+statement = "Root module v0.2.0 is tagged and released, by Mike running .endless/tasks/e-2705/release.sh after main is pushed"
+post_land = true
