@@ -123,3 +123,15 @@ sh   = "grep -q '(examples/diff_lines/main.go)' README.md && grep -q '(examples/
 name   = "no library .go file changed on this branch"
 sh     = "git diff --name-only main...HEAD -- '*.go' | grep -v '/examples/' | grep -v '^examples/' || true"
 equals = ""
+
+# ── P13: example binaries stay untracked ──
+
+[[check]]
+name   = "go build in each example leaves git status clean"
+sh     = '''
+for d in examples/diff_lines examples/full_flow dmp/examples/highlight sgdiff/examples/parse; do
+    (cd "$d" && GOWORK=off go build ./...)
+done
+git status --porcelain -- examples dmp/examples sgdiff/examples
+'''
+equals = ""
