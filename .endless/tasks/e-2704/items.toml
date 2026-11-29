@@ -57,3 +57,10 @@ statement = "Does not change the root module or dmp"
 id = "P10"
 kind = "exclusion"
 statement = "Does not tag or release any module"
+
+[[item]]
+id = "P11"
+kind = "deliverable"
+statement = "sgdiff/v0.2.0 is tagged by the Release workflow, dispatched with .endless/tasks/e-2704/release.sh after the land, once sgdiff/go.mod requires E-2705's root release"
+verify = "git ls-remote --tags origin sgdiff/v0.2.0"
+post_land = true
