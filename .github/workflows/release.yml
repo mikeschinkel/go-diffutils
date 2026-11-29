@@ -81,15 +81,15 @@ jobs:
           case "$MODULE" in
             root)
               TESTS="test"
-              EXAMPLES=""
+              EXAMPLES="examples/diff_lines examples/full_flow"
               ;;
             dmp)
               TESTS="dmp/test"
-              EXAMPLES=""
+              EXAMPLES="dmp/examples/highlight"
               ;;
             sgdiff)
               TESTS="sgdiff/test"
-              EXAMPLES=""
+              EXAMPLES="sgdiff/examples/parse"
               ;;
           esac
           {
@@ -192,10 +192,10 @@ jobs:
             (cd "$dir" && go test -v -race ./...)
           done
 
-      - name: Build the module's examples
+      - name: Build and test the module's examples
         run: |
           for dir in $EXAMPLES; do
-            (cd "$dir" && go build ./...)
+            (cd "$dir" && go build ./... && go test -v -race ./...)
           done
 
   # Only runs if tests pass

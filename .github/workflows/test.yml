@@ -53,6 +53,36 @@ jobs:
         working-directory: ${{ matrix.dir }}
         run: go test -v -race ./...
 
+  # Examples must keep compiling and working against the modules they show,
+  # so someone trying one does not meet a broken example
+  examples:
+    name: Build and Test Examples
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      - name: Build every example module
+        run: |
+          for dir in dmp/examples/highlight examples/diff_lines examples/full_flow sgdiff/examples/parse; do
+            echo "Building $dir..."
+            (cd "$dir" && go build ./...)
+          done
+
+      - name: Test every example module
+        run: |
+          for dir in dmp/examples/highlight examples/diff_lines examples/full_flow sgdiff/examples/parse; do
+            echo "Testing $dir..."
+            (cd "$dir" && go test -v -race ./...)
+          done
+
   # Every go.mod must be tidy as committed; CI checks, it does not tidy for you
   tidy:
     name: go.mod Tidy
@@ -71,7 +101,7 @@ jobs:
       - name: Check every module is tidy
         run: |
           status=0
-          for dir in . dmp dmp/test sgdiff sgdiff/test test; do
+          for dir in . dmp dmp/examples/highlight dmp/test examples/diff_lines examples/full_flow sgdiff sgdiff/examples/parse sgdiff/test test; do
             echo "Checking $dir..."
             if ! (cd "$dir" && go mod tidy -diff); then
               echo "::error file=$dir/go.mod::$dir is not tidy; run 'go mod tidy' there"
