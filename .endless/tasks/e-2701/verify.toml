@@ -103,7 +103,7 @@ equals   = "          for dir in dmp/examples/highlight examples/diff_lines exam
 
 [[check]]
 name     = "test.yml checks the example modules are tidy"
-sh       = "grep -A12 '^  tidy:' .github/workflows/test.yml | grep 'for dir in'"
+sh       = "grep -A25 '^  tidy:' .github/workflows/test.yml | grep 'for dir in'"
 contains = "dmp/examples/highlight dmp/test examples/diff_lines examples/full_flow sgdiff sgdiff/examples/parse"
 
 [[check]]
