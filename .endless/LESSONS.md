@@ -32,3 +32,7 @@ While planning E-2630 (teadiff adopting go-diffutils' ChangeBlockSummary in plac
 ### [2026-11-15] A go-dt dependency is a benefit in Mike's Go modules
 While planning E-2630, I listed 'a dt.Filepath would make go-diffutils require go-dt' as a reason DiffContent has no Path. Mike corrected this: for all of his Go modules, depending on go-dt is a positive, because it means everyone uses the same data types (dt.Filepath and the rest) without import-cycle concerns. How to apply: in Mike's modules, do not count a go-dt requirement as a cost; when a field holds a path, filename, directory, URL, version or similar, prefer the go-dt type.
 - **Project**: go-diffutils
+
+### [2026-11-29] Hand-edit generated workflows when the generator can't run
+E-2701 (go-diffutils example modules): the plan said regenerate the CI workflows with 'gomion repo setup' and never hand-edit them, but gomion would not build in this environment. I stopped and asked; Mike said to hand-edit them and called those plan items too pedantic. Why: a plan's 'use the generator, do not hand-edit' items are a means, not the goal. When the generator is unavailable, a hand edit that matches what it would produce gets the work done, so don't block on it.
+- **Project**: go-diffutils
