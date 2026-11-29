@@ -1,0 +1,125 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2701 and records what was true when E-2701
+# landed. Edit it only if you ARE E-2701. If your change breaks a check
+# here, leave it alone — see .endless/tasks/CLAUDE.md.
+#
+# Every module is checked as CI sees it: against its go.mod's requires,
+# with no go.work.
+schema = 1
+task   = "E-2701"
+
+# ── Fail fast: each example's Example test asserts its whole output (P1–P4, P6, P7) ──
+
+[[check]]
+name   = "examples/diff_lines prints its DiffLines changes and summaries"
+runner = "gotest"
+dir    = "examples/diff_lines"
+paths  = ["./..."]
+
+[[check]]
+name   = "examples/full_flow parses, summarizes and highlights"
+runner = "gotest"
+dir    = "examples/full_flow"
+paths  = ["./..."]
+
+[[check]]
+name   = "dmp/examples/highlight prints highlighted line pairs"
+runner = "gotest"
+dir    = "dmp/examples/highlight"
+paths  = ["./..."]
+
+[[check]]
+name   = "sgdiff/examples/parse prints each parsed file's changes"
+runner = "gotest"
+dir    = "sgdiff/examples/parse"
+paths  = ["./..."]
+
+# ── P6: each example's test is an Example calling main() with an Output block ──
+
+[[check]]
+name   = "every example module has an Example that calls main() and asserts // Output:"
+sh     = '''
+for d in examples/diff_lines examples/full_flow dmp/examples/highlight sgdiff/examples/parse; do
+    f="$d/main_test.go"
+    grep -q '^func Example() {' "$f" && grep -q '^	main()$' "$f" && grep -q '// Output:' "$f" || echo "missing in $f"
+done
+'''
+equals = ""
+
+# ── P7: changing what an example prints fails its test ──
+
+[[check]]
+name   = "a changed printed line fails each example's test"
+sh     = '''
+export GOWORK=off
+tmp=$(mktemp -d)
+for d in examples/diff_lines examples/full_flow dmp/examples/highlight sgdiff/examples/parse; do
+    cp "$d/main.go" "$tmp/main.go"
+    perl -0pi -e 's/fmt\.Printf\("/fmt.Printf("X/' "$d/main.go"
+    if (cd "$d" && go test ./... >/dev/null 2>&1); then echo "still passes: $d"; fi
+    cp "$tmp/main.go" "$d/main.go"
+done
+rm -rf "$tmp"
+'''
+equals = ""
+
+# ── P5: requires the modules shown, replaces each with its directory ──
+
+[[check]]
+name   = "each example's replaces point at the modules it shows, in this commit"
+sh     = '''
+for d in examples/diff_lines examples/full_flow dmp/examples/highlight sgdiff/examples/parse; do
+    (cd "$d" && go mod edit -json | jq -r '.Replace[] | "\(.Old.Path)=\(.New.Path)"' | paste -sd ' ' -)
+done
+'''
+equals = """github.com/mikeschinkel/go-diffutils=../..
+github.com/mikeschinkel/go-diffutils=../.. github.com/mikeschinkel/go-diffutils/dmp=../../dmp github.com/mikeschinkel/go-diffutils/sgdiff=../../sgdiff
+github.com/mikeschinkel/go-diffutils=../../.. github.com/mikeschinkel/go-diffutils/dmp=../..
+github.com/mikeschinkel/go-diffutils=../../.. github.com/mikeschinkel/go-diffutils/sgdiff=../.."""
+
+# ── P8: the justfile finds the example modules with no edit ──
+
+[[check]]
+name     = "the justfile's module list includes every example module"
+sh       = "just --evaluate modules"
+contains = "./dmp/examples/highlight ./dmp/test ./examples/diff_lines ./examples/full_flow ./sgdiff ./sgdiff/examples/parse"
+
+[[check]]
+name   = "every module is tidy, vets and lints clean with GOWORK=off"
+sh     = '''
+export GOWORK=off
+for d in $(just --evaluate modules); do
+    (cd "$d" && go mod tidy -diff >/dev/null && go vet ./... && go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./... --timeout=5m >/dev/null 2>&1) || echo "problem in $d"
+done
+'''
+equals = ""
+
+# ── P9: the workflows run the examples ──
+
+[[check]]
+name     = "test.yml has an examples job that builds and tests every example module"
+sh       = "grep -A30 '^  examples:' .github/workflows/test.yml | grep 'for dir in' | sort -u"
+equals   = "          for dir in dmp/examples/highlight examples/diff_lines examples/full_flow sgdiff/examples/parse; do"
+
+[[check]]
+name     = "test.yml checks the example modules are tidy"
+sh       = "grep -A12 '^  tidy:' .github/workflows/test.yml | grep 'for dir in'"
+contains = "dmp/examples/highlight dmp/test examples/diff_lines examples/full_flow sgdiff sgdiff/examples/parse"
+
+[[check]]
+name   = "release.yml names each module's own examples and tests them"
+sh     = "grep 'EXAMPLES=\"' .github/workflows/release.yml | sed 's/^ *//' | tr '\\n' '|'; grep -c 'go build ./... && go test -v -race ./...' .github/workflows/release.yml"
+equals = "EXAMPLES=\"examples/diff_lines examples/full_flow\"|EXAMPLES=\"dmp/examples/highlight\"|EXAMPLES=\"sgdiff/examples/parse\"|1"
+
+# ── P10: README links ──
+
+[[check]]
+name = "READMEs link their modules' examples"
+sh   = "grep -q '(examples/diff_lines/main.go)' README.md && grep -q '(examples/full_flow/main.go)' README.md && grep -q '(examples/highlight/main.go)' dmp/README.md && grep -q '(examples/parse/main.go)' sgdiff/README.md"
+
+# ── P11: no module's API changes ──
+
+[[check]]
+name   = "no library .go file changed on this branch"
+sh     = "git diff --name-only main...HEAD -- '*.go' | grep -v '/examples/' | grep -v '^examples/' || true"
+equals = ""
